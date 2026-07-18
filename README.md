@@ -1,79 +1,94 @@
-<div align="center">
+# Quem não me segue de volta no X
 
-# 🐦 Who Doesn't Follow Me Back
+Compare quem você segue com quem segue você e receba uma lista organizada — sem instalar extensão, criar aplicativo ou informar sua senha a outro serviço.
 
-### Twitter/X Followers Analyzer
+O script roda no console do navegador em duas etapas. Primeiro coleta a lista “Seguindo”, depois coleta “Seguidores”, compara os nomes e baixa um relatório `.txt`.
 
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
-![Twitter](https://img.shields.io/badge/Twitter-1DA1F2?style=for-the-badge&logo=twitter&logoColor=white)
-![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)
+## O que o script entrega
 
-**Descubra quem não te segue de volta no Twitter/X**
+- rolagem automática para carregar os perfis visíveis;
+- comparação entre as listas de seguindo e seguidores;
+- total de contas em cada lista;
+- quantidade e relação de perfis que não seguem você de volta;
+- taxa calculada de reciprocidade;
+- relatório `.txt` com nomes e links de perfil;
+- continuidade entre as duas etapas por meio do `localStorage`;
+- intervalos variáveis entre rolagens.
 
-*Script simples que roda direto no console do navegador — sem instalação necessária*
+## Antes de começar
 
----
+Você precisa de:
 
-</div>
+- uma sessão ativa em [x.com](https://x.com/) ou `twitter.com`;
+- um navegador com ferramentas de desenvolvedor;
+- acesso às páginas de seguidores e seguindo da conta que será analisada.
 
-## ✨ Funcionalidades
+> **Privacidade:** o código não envia as listas para um servidor próprio. A primeira lista fica temporariamente no `localStorage` do domínio do X/Twitter e é removida após a segunda etapa.
 
-| Feature | Descrição |
-|:-------:|-----------|
-| 🔄 | Auto-scroll para carregar todos os usuários |
-| 📊 | Estatísticas completas (seguindo, seguidores, taxa de reciprocidade) |
-| 📥 | Download automático de relatório `.txt` |
-| ⏱️ | Delays humanizados para evitar bloqueios |
-| 💾 | Dados persistem no navegador entre execuções |
+## Como usar
 
----
+Baixe ou abra o arquivo [`twitter-followers-analyzer.js`](twitter-followers-analyzer.js) e copie todo o conteúdo.
 
-## 🚀 Como Usar
+### 1. Colete quem você segue
 
-### Etapa 1 — Página "Seguindo"
+1. Acesse `https://x.com/SEU_USUARIO/following`.
+2. Abra as ferramentas do desenvolvedor (`F12`) e selecione a aba **Console**.
+3. Cole o script e pressione `Enter`.
+4. Mantenha a aba aberta até aparecer a mensagem de conclusão da etapa 1.
 
-```
-1. Acesse: twitter.com/SEU_USER/following
-2. Abra o Console (F12 → aba Console)
-3. Cole o código do arquivo twitter-followers-analyzer.js
-4. Aguarde: ✅ ETAPA 1 CONCLUÍDA!
-```
+Alguns navegadores bloqueiam a colagem no console como proteção contra golpes. Leia o aviso exibido pelo próprio navegador e só libere a colagem se você tiver revisado este código.
 
-### Etapa 2 — Página "Seguidores"
+### 2. Colete seus seguidores
 
-```
-5. Acesse: twitter.com/SEU_USER/followers
-6. Cole o mesmo código novamente
-7. Aguarde o resultado + download do arquivo
-```
+1. Acesse `https://x.com/SEU_USUARIO/followers`.
+2. Cole o mesmo script no Console e pressione `Enter`.
+3. Aguarde a comparação e o download do relatório.
 
----
+O arquivo gerado segue o padrão:
 
-## 📋 Exemplo de Resultado
-
-```
-════════════════════════════════════════════
-              ESTATÍSTICAS
-════════════════════════════════════════════
-
-   ➡️  Você segue:              500 pessoas
-   ⬅️  Te seguem:               420 pessoas  
-   ❌ Não seguem de volta:       80 pessoas
-   📊 Taxa de reciprocidade:   84.0%
+```text
+nao_seguem_de_volta_@usuario_2026-01-01.txt
 ```
 
----
+## Como funciona
 
-## ⚠️ Avisos
+1. O script identifica pela URL se a página atual é `following` ou `followers`.
+2. Ele percorre a página, extrai nomes de usuário de textos e links de perfil e elimina duplicatas.
+3. Na primeira etapa, salva a lista no `localStorage`.
+4. Na segunda, calcula a diferença entre as listas, mostra o resumo no Console e gera o arquivo de texto.
 
-- Mantenha a aba do Twitter em foco durante a execução
-- Não role a página manualmente enquanto o script roda
-- Para contas com muitos seguidores (10k+), o processo pode demorar
+As configurações de rolagem ficam no objeto `CONFIG` no início da função:
 
----
+```js
+const CONFIG = {
+  SCROLL_DELAY_MIN: 1000,
+  SCROLL_DELAY_MAX: 2000,
+  MAX_RETRIES_WITHOUT_NEW_USERS: 6,
+  END_DETECTION_DELAY: 2500,
+  SCROLL_AMOUNT: 600
+};
+```
 
-<div align="center">
+## Limitações
 
-**Feito com ☕ por [@riique](https://github.com/riique)**
+- O X altera a estrutura da página com frequência; mudanças no HTML podem exigir atualização dos seletores.
+- A coleta considera os perfis carregados e detectados na interface. Contas grandes, conexão lenta ou carregamento incompleto podem produzir uma lista parcial.
+- Mantenha a aba em foco e não role manualmente durante a execução.
+- O script não segue, deixa de seguir, bloqueia ou modifica contas.
+- Os intervalos de rolagem não garantem ausência de limites ou verificações da plataforma.
+- Use somente na sua conta e respeite os termos e limites do X.
 
-</div>
+## Desenvolvimento
+
+O projeto não exige instalação nem processo de build. Para contribuir:
+
+1. faça um fork;
+2. altere `twitter-followers-analyzer.js`;
+3. teste manualmente as duas etapas em uma conta autorizada;
+4. abra um pull request descrevendo o cenário validado.
+
+Não inclua listas de usuários, capturas com dados pessoais ou informações de sessão.
+
+## Licença
+
+Distribuído sob a licença MIT. Consulte [LICENSE](LICENSE).
