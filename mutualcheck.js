@@ -1,6 +1,6 @@
 /**
  * ╔══════════════════════════════════════════════════════════════════════════════╗
- * ║                    TWITTER/X FOLLOWERS ANALYZER v2.0                        ║
+ * ║                             MUTUALCHECK v2.0                                 ║
  * ║                                                                              ║
  * ║  Analisa quem você segue e quem te segue de volta no Twitter/X              ║
  * ╚══════════════════════════════════════════════════════════════════════════════╝
@@ -39,7 +39,7 @@
  * ═══════════════════════════════════════════════════════════════════════════════
  */
 
-(async function TwitterFollowersAnalyzer() {
+(async function MutualCheck() {
     'use strict';
 
     // ═══════════════════════════════════════════════════════════════════════════
@@ -52,7 +52,7 @@
         MAX_RETRIES_WITHOUT_NEW_USERS: 6,
         END_DETECTION_DELAY: 2500,
         SCROLL_AMOUNT: 600,
-        STORAGE_KEY: 'twitter_analyzer_following_data'
+        STORAGE_KEY: 'mutualcheck_following_data'
     };
 
     // ═══════════════════════════════════════════════════════════════════════════
@@ -185,7 +185,7 @@
         const reciprocity = ((1 - notFollowingBack.length / followingCount) * 100).toFixed(1);
 
         let content = `════════════════════════════════════════════════════════════════════════════════
-                    RELATÓRIO - QUEM NÃO TE SEGUE DE VOLTA
+                    MUTUALCHECK - QUEM NÃO TE SEGUE DE VOLTA
 ════════════════════════════════════════════════════════════════════════════════
 
 📅 Data: ${date}
@@ -219,7 +219,7 @@
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = `nao_seguem_de_volta_@${username}_${new Date().toISOString().slice(0, 10)}.txt`;
+        a.download = `mutualcheck_nao_seguem_de_volta_@${username}_${new Date().toISOString().slice(0, 10)}.txt`;
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
@@ -236,7 +236,7 @@
 
         console.log('\n');
         console.log('%c╔════════════════════════════════════════════════════════════════╗', 'color: #1DA1F2;');
-        console.log('%c║              RESULTADO FINAL - ANÁLISE CONCLUÍDA              ║', STYLES.header);
+        console.log('%c║          MUTUALCHECK - RESULTADO FINAL - ANÁLISE CONCLUÍDA     ║', STYLES.header);
         console.log('%c╚════════════════════════════════════════════════════════════════╝', 'color: #1DA1F2;');
 
         console.log('\n%c📊 ESTATÍSTICAS', STYLES.stats);
@@ -269,7 +269,7 @@
     // ═══════════════════════════════════════════════════════════════════════════
 
     console.clear();
-    console.log('%c🐦 TWITTER/X FOLLOWERS ANALYZER v2.0', STYLES.header);
+    console.log('%c🐦 MUTUALCHECK v2.0', STYLES.header);
     console.log('');
 
     const username = getUsername();

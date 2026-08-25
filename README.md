@@ -1,10 +1,10 @@
-# Quem não me segue de volta no X
+# MutualCheck
 
-Compare quem você segue com quem segue você e receba uma lista organizada — sem instalar extensão, criar aplicativo ou informar sua senha a outro serviço.
+Compare quem você segue com quem segue você no X (Twitter) e receba uma lista organizada de quem não te segue de volta — sem instalar extensão, criar aplicativo ou informar sua senha a outro serviço.
 
-O script roda no console do navegador em duas etapas. Primeiro coleta a lista “Seguindo”, depois coleta “Seguidores”, compara os nomes e baixa um relatório `.txt`.
+O script roda diretamente no console do navegador em duas etapas. Primeiro coleta a lista “Seguindo”, depois coleta “Seguidores”, compara os nomes e baixa um relatório `.txt`.
 
-## O que o script entrega
+## O que o MutualCheck entrega
 
 - rolagem automática para carregar os perfis visíveis;
 - comparação entre as listas de seguindo e seguidores;
@@ -13,7 +13,7 @@ O script roda no console do navegador em duas etapas. Primeiro coleta a lista �
 - taxa calculada de reciprocidade;
 - relatório `.txt` com nomes e links de perfil;
 - continuidade entre as duas etapas por meio do `localStorage`;
-- intervalos variáveis entre rolagens.
+- intervalos variáveis entre rolagens para evitar sobrecarga.
 
 ## Antes de começar
 
@@ -23,11 +23,11 @@ Você precisa de:
 - um navegador com ferramentas de desenvolvedor;
 - acesso às páginas de seguidores e seguindo da conta que será analisada.
 
-> **Privacidade:** o código não envia as listas para um servidor próprio. A primeira lista fica temporariamente no `localStorage` do domínio do X/Twitter e é removida após a segunda etapa.
+> **Privacidade:** o código não envia as listas para nenhum servidor externo. A primeira lista fica temporariamente no `localStorage` do domínio do X/Twitter e é removida após a segunda etapa.
 
 ## Como usar
 
-Baixe ou abra o arquivo [`twitter-followers-analyzer.js`](twitter-followers-analyzer.js) e copie todo o conteúdo.
+Baixe ou abra o arquivo [`mutualcheck.js`](mutualcheck.js) e copie todo o conteúdo.
 
 ### 1. Colete quem você segue
 
@@ -47,7 +47,7 @@ Alguns navegadores bloqueiam a colagem no console como proteção contra golpes.
 O arquivo gerado segue o padrão:
 
 ```text
-nao_seguem_de_volta_@usuario_2026-01-01.txt
+mutualcheck_nao_seguem_de_volta_@usuario_2026-01-01.txt
 ```
 
 ## Como funciona
@@ -65,7 +65,8 @@ const CONFIG = {
   SCROLL_DELAY_MAX: 2000,
   MAX_RETRIES_WITHOUT_NEW_USERS: 6,
   END_DETECTION_DELAY: 2500,
-  SCROLL_AMOUNT: 600
+  SCROLL_AMOUNT: 600,
+  STORAGE_KEY: 'mutualcheck_following_data'
 };
 ```
 
@@ -82,8 +83,8 @@ const CONFIG = {
 
 O projeto não exige instalação nem processo de build. Para contribuir:
 
-1. faça um fork;
-2. altere `twitter-followers-analyzer.js`;
+1. faça um fork de [`MutualCheck`](https://github.com/riique/MutualCheck);
+2. altere `mutualcheck.js`;
 3. teste manualmente as duas etapas em uma conta autorizada;
 4. abra um pull request descrevendo o cenário validado.
 
